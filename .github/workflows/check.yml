@@ -21,3 +21,5 @@ jobs:
           bundler-cache: true
       - run: npm ci
       - run: npm run build
+      - name: Verify the solar page contains the simulator
+        run: grep -Fq '<canvas id="sim"' _site/solar/index.html
